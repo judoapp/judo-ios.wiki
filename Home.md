@@ -27,18 +27,13 @@ Once you have completed the SwiftPM installation flow, the SDK has been installe
 
 For the next steps you will need your Access Token (discussed above) and an App Domain. Note that Judo supports multiple domains.
 
-In your AppDelegate's `didFinishLaunchingWithOptions` template method, add the following lines (you will need `import JudoSDK` to import the SDK's main module):
+In your AppDelegate's `didFinishLaunchingWithOptions` template method, add the following lines (note you will need `import JudoSDK` to import the SDK's main module):
 
 ```swift
 // Initialize the Judo SDK itself.
 Judo.initialize(accessToken: "<ACCESS TOKEN HERE>", domains: "<APP-DOMAIN-HERE>")
 // Request that Judo perform a sync on start. This is asynchronous, and in the event of no pending updates will consist of only a small, single HTTP request.
 Judo.sharedInstance.performSync())
-
-// TODO: move this to a Background Fetch document.
-
-// Register a BGTask to enable Judo to participate in the iOS Background Fetch feature. This means that the Judo SDK, when the end user's device is plugged into power and network, can opportunistically sync.
-Judo.sharedInstance.registerAppRefreshTask(taskIdentifier: "app.judo.background.refresh")
 ```
 
 ## Troubleshooting

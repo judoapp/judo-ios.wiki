@@ -4,7 +4,7 @@ Your app can expose custom information that is then made available in Experience
 
 ## Usage
 
-On the `Judo.sharedInstance` singleton, there is a settable property that takes a callback, and it is evaluated whenever Judo is rendering an Experience.  You return a dictionary of the desired key-value pairs.
+On the `Judo.sharedInstance` singleton, there is a settable `userInfo` property that takes a callback, and it is evaluated whenever Judo is rendering an Experience.  You return a dictionary of the desired key-value pairs.
 
 ```swift
 Judo.sharedInstance.userInfo = {
