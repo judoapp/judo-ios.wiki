@@ -101,3 +101,6 @@ For Deep Links:
 
 [Apple Developer - Defining a Custom URL Scheme for Your App](https://developer.apple.com/documentation/xcode/allowing_apps_and_websites_to_link_to_your_content/defining_a_custom_url_scheme_for_your_app)
 
+---
+
+Continue to [Setting up Remote Notification Sync](Remote-Notification-Sync).
