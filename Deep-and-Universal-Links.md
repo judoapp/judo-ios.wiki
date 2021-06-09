@@ -30,7 +30,13 @@ Add (or ensure you already have) the URL type for the deep link scheme you selec
 
 ![URL Types Config](images/url-types-config.png)
 
-## Scenes
+## Routing Inbound Links to the Judo SDK
+
+At this stage, all that remains is to open matching inbound URIs to the Judo SDK's ExperienceViewController.  We provide helpers on the `Judo.sharedInstance` for matching inbound URIs, and if they are intended for Judo, they return a canonical web URL value for that Experience that may then be used with ExperienceViewController.  This allows you to route relevant URIs (be they deep or universal links) to Judo as appropriate.
+
+Example code for using them with your SceneDelegate or AppDelegate follows.
+
+### SceneDelegate
 
 If your app is opted into the newer Scenes system, then you will want to integrate (merging as needed with any existing code) the needed link handlers into your Scene Delegate:
 
@@ -38,7 +44,9 @@ If your app is opted into the newer Scenes system, then you will want to integra
 
 ```swift
 func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-    if let vc = Judo.sharedInstance.viewController(for: connectionOptions) {
+    if let experienceURL = Judo.sharedInstance.experienceURL(from: connectionOptions) {
+        let vc = ExperienceViewController(url: experienceURL, userInfo: exampleUserInfo)
+        
         // present on top of the view controller you already have configured (eg. in a storyboard):
         DispatchQueue.main.async {
             self.window?.rootViewController?.present(vc, animated: false)
@@ -50,13 +58,14 @@ func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options conn
 `openURLContexts` handler, needed for handling deep links when app is already open:
 ```swift
 func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-    if let url = URLContexts.first?.url, let vc = Judo.sharedInstance.viewController(for: url) {
+    if let experienceURL = Judo.sharedInstance.experienceURL(from: URLContexts) {
+        let vc = ExperienceViewController(url: experienceURL, userInfo: exampleUserInfo)
         self.window?.rootViewController?.present(vc, animated: true)
     }
 }
 ```
 
-## AppDelegate
+### AppDelegate
 
 If your app has not yet adopted Scenes, then you will want to integrate (merging as needed) the following link handlers into your Application Delegate:
 
@@ -65,8 +74,8 @@ For NSUserActivity handling:
 func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
     if userActivity.activityType == NSUserActivityTypeBrowsingWeb,
         let incomingURL = userActivity.webpageURL,
-        let experienceViewController = Judo.sharedInstance.viewController(for: incomingURL) {
-        
+        let experienceURL = Judo.sharedInstance.experienceURL(from: incomingURL) {
+        let experienceViewController = ExperienceViewController(url: experienceURL)
         // present on top of the view controller you already have configured (eg. in a storyboard):
         DispatchQueue.main.async {
             self.window?.rootViewController?.present(experienceViewController, animated: true)
@@ -80,7 +89,8 @@ func application(_ application: UIApplication, continue userActivity: NSUserActi
 For Open URL handling:
 ```swift
 func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
-    if let experienceViewController = Judo.sharedInstance.viewController(for: url) {
+    if let experienceURL = Judo.sharedInstance.experienceURL(from: url) {
+        let experienceViewController = ExperienceViewController(url: experienceURL)
         // present on top of the view controller you already have configured (eg. in a storyboard):
         DispatchQueue.main.async {
             self.window!.rootViewController!.present(experienceViewController, animated: false)
