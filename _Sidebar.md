@@ -5,4 +5,4 @@
 3. [Remote Notification Sync](Remote-Notification-Sync)
 4. [Background Fetch Sync](Background-Fetch-Sync)
 5. [User Identification and Personalization](User-Identification-and-Personalization)
-6. [Custom Actions (Buttons) and Analytics](Custom-Actions-and-Analytics)
+6. [Integrating with Analytics](Integrating-with-Analytics)
