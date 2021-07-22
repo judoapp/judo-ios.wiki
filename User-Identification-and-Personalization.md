@@ -1,4 +1,4 @@
-# User Info and Identification
+# User Identification and Personalization
 
 You can identify your current user to Judo to enable personalization (of text copy and dynamic URLs on Actions, Images, WebViews, etc.) and also associate and attribute them in Judo's analytics.
 
