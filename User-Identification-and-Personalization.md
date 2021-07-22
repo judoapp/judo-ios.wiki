@@ -5,7 +5,7 @@ You can identify your current user to Judo to enable personalization (of text co
 
 ## Usage
 
-On the `Judo.sharedInstance` singleton, there is an `identify()` method you can call with an optional `userID` and a `traits`.  This is expected to be JSON-compatible data, so anything that conforms to `Codable` is accepted here. You can use a `Dictionary<String, Any>` or your own Codable-conformant struct.
+On the `Judo.sharedInstance` singleton, there is an `identify()` method you can call with an optional `userID` and a `traits`.  `traits` is expected to be JSON-compatible data, so anything that conforms to `Codable` is accepted here. You can use a `Dictionary<String, Any>` or your own Codable-conformant struct.
 
 The `traits` dictionary is exposed as the `user.` data in the Experiences themselves.
 
