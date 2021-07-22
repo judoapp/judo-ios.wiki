@@ -23,17 +23,32 @@ The NSNotification object's [userInfo property](https://developer.apple.com/docu
 ### Sample Code
 
 ```swift
-observerChit = NotificationCenter.default.addObserver(forName: Judo.didViewScreenNotification, object: nil, queue: nil) { notification in
-    print(
-        "Judo Screen Viewed",
-        "Experience ID:", (notification.userInfo!["experience"] as? JudoModel.Experience)?.id ?? "<nil>",
-        ", Experience Name:", (notification.userInfo!["experience"] as? JudoModel.Experience)?.name ?? "<nil>",
-        ", Screen ID:", (notification.userInfo!["screen"] as? JudoModel.Screen)?.id ?? "<nil>",
-        ", Screen Name:", (notification.userInfo!["screen"] as? JudoModel.Screen)?.name ?? "<nil>",
-        ", Data:", notification.userInfo!["data"] as? [String: AnyHashable] ?? "<nil>",
-        ", ScreenViewController instance", notification.userInfo!["screenViewController"] as? ScreenViewController as Any,
-        ", ExperienceViewController instance", notification.userInfo!["experienceViewController"] as? ExperienceViewController as Any
-    )
-}
+observerChit = NotificationCenter.default.addObserver(
+    forName: Judo.screenViewedNotification,
+    object: nil,
+    queue: OperationQueue.main,
+    using: { notification in
+        let screen = notification.userInfo!["screen"] as! Screen
+        let experience = notification.userInfo!["experience"] as! Experience
+        let properties = [
+            "screenID": screen.id,
+            "screenName": screen.name ?? "Screen",
+            "experienceID": experience.id,
+            "experienceName": experience.name
+        ]
+        
+        // Amplitude
+        // Amplitude.instance().logEvent("judo screen viewed", withEventProperties: properties)
+        
+        // Braze
+        // Appboy.sharedInstance()?.logCustomEvent("Judo Screen Viewed", withProperties: properties)
+        
+        // Segment
+        // let screenTitle = "\(experience.name) / \(screen.name ?? "Screen")"
+        // Analytics.shared().screen(screenTitle, category: "Judo", properties: properties)
+        
+        print("Screen tracked: \(properties)")
+    }
+)
 ```
 
