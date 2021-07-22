@@ -1,4 +1,4 @@
-# Custom Actions and Analytics Integrations
+# Integrating with Analytics
 
 The Judo SDK a notification you can subscribe to, 'Screen Viewed'. This is primarily useful for integrating with your own (or second-party) analytics tooling separate from Judo's own analytics features.
 
