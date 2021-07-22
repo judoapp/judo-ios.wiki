@@ -28,4 +28,4 @@ Judo.sharedInstance.registerAppRefreshTask(taskIdentifier: "app.judo.background.
 
 ---
 
-You've completed the initial integration!  However, other optional steps remain for for more advanced features, namely [User Info customization](User-Info), handling both [Custom Actions and Analytics Integrations](Custom-Actions-and-Analytics).
+You've completed the initial integration!  However, other optional steps remain for for more advanced features, namely [User Identification and Personalization](User-Identification-and-Personalization), handling both [Custom Actions and Analytics Integrations](Custom-Actions-and-Analytics).
