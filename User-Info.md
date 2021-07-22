@@ -1,23 +1,36 @@
-# User Info
+# User Info and Identification
 
-Your app can expose custom information that is then made available in Experiences.   These properties can be used to personalize text copy and dynamic URLs (Actions, Images, WebViews, Media players, and even nested Data Sources) within a Judo experience, enabling many personalization integrations with other systems.
+You can identify your current user to Judo to enable personalization (of text copy and dynamic URLs on Actions, Images, WebViews, etc.) and also associate and attribute them in Judo's analytics.
+
 
 ## Usage
 
-On the `Judo.sharedInstance` singleton, there is a settable `userInfo` property that takes a callback, and it is evaluated whenever Judo is rendering an Experience.  You return a dictionary of the desired key-value pairs.
+On the `Judo.sharedInstance` singleton, there is an `identify()` method you can call with an optional `userID` and a `traits`.  This is expected to be JSON-compatible data, so anything that conforms to `Codable` is accepted here. You can use a Dictionary<String, Any> or your own Codable-conformant struct.
+
+The `traits` dictionary is exposed as the `user.` data in the Experiences themselves.
 
 ```swift
-Judo.sharedInstance.userInfo = {
-    [
-        "userID": "80000516109",
-        "firstName": "John",
-        "avatar": "https://reqres.in/img/faces/1-image.jpg",
-        "pointsBalance": "54,231",
-        "subscription": "Premium",
-        "memberSince": "2020-07-05T04:04:00Z"
-    ]
+// Pass user ID and custom properties to Judo for personalization
+struct UserTraits: Codable {
+    let name: String
+    let pointsBalance: Int
+    let premiumTier: Bool
+    let tags: [String]
 }
+
+Judo.sharedInstance.identify(
+    userID: "john@example.com",
+    traits: UserTraits(
+        name: "John Doe",
+        pointsBalance: 50_000,
+        premiumTier: true,
+        tags: ["foo", "bar", "baz"]
+    )
+)
 ```
+
+This information is persisted across app restarts, but naturally we recommend calling it every time your user data changes (such as logging in, logging out, etc.)
+
 
 ## Usage within an Experience
 
@@ -28,3 +41,5 @@ The designer can then consume these values in several different ways using Judo'
 And a URL in an Image layer might be something like:
 
     http://myapi.example.com/v1/users/{{ user.id }}/avatar.jpg
+
+NB. The `userID` you provided to Identify is mixed into the userInfo data as `userID` and is also available. If you set a value named `userID` in traits directly (not recommended), it will be shadowed.
