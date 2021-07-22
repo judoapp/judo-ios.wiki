@@ -4,5 +4,5 @@
 2. [Deep and Universal Links](Deep-and-Universal-Links)
 3. [Remote Notification Sync](Remote-Notification-Sync)
 4. [Background Fetch Sync](Background-Fetch-Sync)
-5. [User Info](User-Info)
+5. [User Info](User-Identification-and-Info)
 6. [Custom Actions (Buttons) and Analytics](Custom-Actions-and-Analytics)
