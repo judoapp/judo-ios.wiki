@@ -7,7 +7,7 @@ While the SDK may be linked with apps that have a target (minimum iOS SDK API le
 
 You need your app's Judo Access Token (found at the [Judo web interface](https://www.judo.app/login)).  You will need to configure (if your team has not done so already) an iOS in the Judo settings. Once you have done so, there you will find the app's Access Token.
 
-You will also need at least once Domain configured in the Judo settings as well. These domains are subdomains within the `.judo.app` top-level domain.
+You will also a Domain configured in the Judo settings as well. These domains are subdomains within the `.judo.app` top-level domain.
 
 ## Install the SDK
 
@@ -31,7 +31,7 @@ In your AppDelegate's `didFinishLaunchingWithOptions` template method, add the f
 
 ```swift
 // Initialize the Judo SDK itself.
-Judo.initialize(accessToken: "<ACCESS TOKEN HERE>", domains: "<APP-DOMAIN-HERE>")
+Judo.initialize(accessToken: "<ACCESS TOKEN HERE>", domain: "<APP-DOMAIN-HERE>")
 // Request that Judo perform a sync on start. This is asynchronous, and in the event of no pending updates will consist of only a small, single HTTP request.
 Judo.sharedInstance.performSync())
 ```
