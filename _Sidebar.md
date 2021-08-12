@@ -6,3 +6,4 @@
 4. [Background Fetch Sync](Background-Fetch-Sync)
 5. [User Identification and Personalization](User-Identification-and-Personalization)
 6. [Integrating with Analytics](Integrating-with-Analytics)
+7. [API Authorizers](Authorizers)
