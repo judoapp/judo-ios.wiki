@@ -23,7 +23,14 @@ The NSNotification object's [userInfo property](https://developer.apple.com/docu
 ### Sample Code
 
 ```swift
-observerChit = NotificationCenter.default.addObserver(
+import JudoSDK
+import JudoModel
+
+// use an object reference property on your AppDelegate (or similar) to store the chit you get back from `NotificationCenter.default.addObserver`
+private var judoObserverChit: NSObjectProtocol!
+
+// and then, at a convenient point in your startup procedure (such as `application:didFinishLaunchingWithOptions:`), add an observer to iOS' Notification Center for the Judo Screen Viewed notification:
+judoObserverChit = NotificationCenter.default.addObserver(
     forName: Judo.screenViewedNotification,
     object: nil,
     queue: OperationQueue.main,
