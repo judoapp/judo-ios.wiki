@@ -16,7 +16,7 @@ Send the app's APNs push token to Judo:
 
 ```swift
 func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-    Judo.sharedInstance.setPushToken(apnsToken: deviceToken)
+    Judo.sharedInstance.registeredForRemoteNotifications(deviceToken: deviceToken)
 }
 ```
 
