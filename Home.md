@@ -40,6 +40,10 @@ Judo.sharedInstance.performSync())
 
 If the `JUDO_VERBOSE` environment variable is set to 1 (you can do so in your Target's Scheme in Xcode), the Judo SDK will log additional information about its behaviour.
 
+## Getting Help
+
+See the [Judo Forum](https://forum.judo.app/c/sdk-integration)
+
 ---
 
 Continue to [Deep and Universal Links](Deep-and-Universal-Links).
