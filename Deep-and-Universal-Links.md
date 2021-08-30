@@ -4,7 +4,7 @@ Experiences are hosted at and ultimately identifiable by a web link (a URL), som
 
 Judo can also be used with deep links, which are links with a custom scheme (a URI), and are not web links.  They are usually used for routing the user between different areas within the app, with less friction than might be involved with web links (avoiding prompts to the user open the web browser, a particular limitation on iOS), such as for in-app CMSes and push notifications. Note that if you have an existing deep link schema, there's a real possibility you can re-use it with Judo as well, because the Judo experience deep links will not conflict with your other pre-existing deep links.
 
-As such, we support opening Judo Experience links with both `http` and `https` links as well as any custom URI scheme that you define.
+As such, we support opening Judo Experience links with both `http` and `https` links as well as any custom URI scheme that you define (internally, we simply replace any scheme given to Judo `openURL` method with `https`).
 
 ## General Setup
 
