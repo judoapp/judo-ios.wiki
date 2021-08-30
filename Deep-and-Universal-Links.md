@@ -79,15 +79,7 @@ func application(_ application: UIApplication, continue userActivity: NSUserActi
 For Open URL handling:
 ```swift
 func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
-    if let experienceURL = Judo.sharedInstance.experienceURL(from: url) {
-        let experienceViewController = ExperienceViewController(url: experienceURL)
-        // present on top of the view controller you already have configured (eg. in a storyboard):
-        DispatchQueue.main.async {
-            self.window!.rootViewController!.present(experienceViewController, animated: false)
-        }
-        return true
-    }
-    return false
+    return Judo.sharedInstance.openURL(url, animated: false)
 }
 ```
 
