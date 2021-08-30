@@ -44,13 +44,10 @@ If your app is opted into the newer Scenes system, then you will want to integra
 
 ```swift
 func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-    if let experienceURL = Judo.sharedInstance.experienceURL(from: connectionOptions) {
-        let vc = ExperienceViewController(url: experienceURL, userInfo: exampleUserInfo)
-        
-        // present on top of the view controller you already have configured (eg. in a storyboard):
-        DispatchQueue.main.async {
-            self.window?.rootViewController?.present(vc, animated: false)
-        }
+    if let userActivity = connectionOptions.userActivities.first {
+        Judo.sharedInstance.continueUserActivity(userActivity, animated: false)
+    } else if let urlContext = connectionOptions.urlContexts.first {
+        Judo.sharedInstance.openURL(urlContext.url, animated: false)
     }
 }
 ```
@@ -58,9 +55,8 @@ func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options conn
 `openURLContexts` handler, needed for handling deep links when app is already open:
 ```swift
 func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-    if let experienceURL = Judo.sharedInstance.experienceURL(from: URLContexts) {
-        let vc = ExperienceViewController(url: experienceURL, userInfo: exampleUserInfo)
-        self.window?.rootViewController?.present(vc, animated: true)
+    if let context = URLContexts.first {
+        Judo.sharedInstance.openURL(context.url, animated: true)
     }
 }
 ```
@@ -73,14 +69,8 @@ For NSUserActivity handling:
 ```swift
 func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
     if userActivity.activityType == NSUserActivityTypeBrowsingWeb,
-        let incomingURL = userActivity.webpageURL,
-        let experienceURL = Judo.sharedInstance.experienceURL(from: incomingURL) {
-        let experienceViewController = ExperienceViewController(url: experienceURL)
-        // present on top of the view controller you already have configured (eg. in a storyboard):
-        DispatchQueue.main.async {
-            self.window?.rootViewController?.present(experienceViewController, animated: true)
-        }
-        return true
+        let incomingURL = userActivity.webpageURL {
+        Judo.sharedInstance.openURL(incomingURL, animated: false)
     }
     return false
 }
