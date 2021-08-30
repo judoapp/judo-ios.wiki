@@ -8,7 +8,7 @@ As such, we support opening Judo Experience links with both `http` and `https` l
 
 ## General Setup
 
-You will have received a Judo universal link domain from us when setting up your account (such as `myapp.judo.app`, which will be used below as an example). You will need to set up your app to open such links, and then present that URL with the ExperienceViewController.
+You will have received a Judo universal link domain from us when setting up your account (such as `myapp.judo.app`, which will be used below as an example). You will need to set up your app to open such links, and then use `Judo.sharedInstance.openURL` to handle opening it.
 
 For deep (custom scheme) links, you should decide on a URI scheme for them. The purpose of these "shim" deep links is to allow other parts of your app (such as a CMS) to link directly to Experiences without potentially displaying the user a prompt to open a browser.
 
@@ -32,9 +32,7 @@ Add (or ensure you already have) the URL type for the deep link scheme you selec
 
 ## Routing Inbound Links to the Judo SDK
 
-At this stage, all that remains is to open matching inbound URIs to the Judo SDK's ExperienceViewController.  We provide helpers on the `Judo.sharedInstance` for matching inbound URIs, and if they are intended for Judo, they return a canonical web URL value for that Experience that may then be used with ExperienceViewController.  This allows you to route relevant URIs (be they deep or universal links) to Judo as appropriate.
-
-Example code for using them with your SceneDelegate or AppDelegate follows.
+At this stage, all that remains is to open the URIs with Judo.  Judo provides an `openURL()` helper that makes this easy. If Judo determines (by matching the domain name component of the URI) that the link is a Judo link, `openURL()` returns true and the Experience is opened.
 
 ### SceneDelegate
 
