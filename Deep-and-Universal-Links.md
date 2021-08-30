@@ -70,7 +70,7 @@ For NSUserActivity handling:
 func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
     if userActivity.activityType == NSUserActivityTypeBrowsingWeb,
         let incomingURL = userActivity.webpageURL {
-        Judo.sharedInstance.openURL(incomingURL, animated: false)
+        return Judo.sharedInstance.openURL(incomingURL, animated: false)
     }
     return false
 }
