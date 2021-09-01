@@ -45,4 +45,4 @@ NB. The `userID` you provided to Identify is mixed into the userInfo data as `us
 
 ## Resetting User Data/Logging Out
 
-Call `Judo.sharedInstance.reset()` to clear all user ID (and cycle the Anonymous ID).
+Call `Judo.sharedInstance.reset()` to clear the User ID, traits, and cycle the Anonymous ID.
