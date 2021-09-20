@@ -33,7 +33,6 @@ In your AppDelegate's `didFinishLaunchingWithOptions` template method, add the f
 // Initialize the Judo SDK itself.
 Judo.initialize(accessToken: "<ACCESS TOKEN HERE>", domain: "<APP-DOMAIN-HERE>")
 // Request that Judo perform a sync on start. This is asynchronous, and in the event of no pending updates will consist of only a small, single HTTP request.
-Judo.sharedInstance.performSync())
 ```
 
 ## Troubleshooting
