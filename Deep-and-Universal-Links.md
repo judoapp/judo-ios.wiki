@@ -93,4 +93,4 @@ For Deep Links:
 
 ---
 
-Continue to [Setting up Remote Notification Sync](Remote-Notification-Sync).
+Continue to [Sync On Foregrounding](Sync-Foreground).
