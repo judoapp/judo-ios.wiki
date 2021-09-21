@@ -93,4 +93,4 @@ For Deep Links:
 
 ---
 
-Continue to [Sync On Foregrounding](Sync-Foreground).
+Continue to [Sync On Foregrounding](Sync-on-Foregrounding).
