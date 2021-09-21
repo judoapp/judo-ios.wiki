@@ -22,6 +22,6 @@ func applicationDidBecomeActive(_ application: UIApplication) {
 }
 ```
 
---
+---
 
 Continue to [Setting up Remote Notification Sync](Remote-Notification-Sync).
