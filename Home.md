@@ -5,7 +5,7 @@ The Judo SDK allows you to present Experiences in your iOS mobile app. It suppor
 
 While the SDK may be linked with apps that have a target (minimum iOS SDK API level) of iOS 11, Judo content can only be displayed on iOS 13 and greater.
 
-You need your app's Judo Access Token (found at the [Judo web interface](https://www.judo.app/login)).  You will need to configure (if your team has not done so already) an iOS in the Judo settings. Once you have done so, there you will find the app's Access Token.
+You need your app's Judo Access Token (found at the [Judo web interface](https://www.judo.app/login)).  You will need to configure (if your team has not done so already) an iOS app in the Judo settings. Once you have done so, there you will find the app's Access Token.
 
 You will also a Domain configured in the Judo settings as well. These domains are subdomains within the `.judo.app` top-level domain.
 
