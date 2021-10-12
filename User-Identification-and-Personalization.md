@@ -4,7 +4,11 @@ You can identify your current user to Judo to enable personalization (of text co
 
 ## Identifying a User and setting Traits
 
-On the `Judo.sharedInstance` singleton, there is an `identify()` method you can call with an optional `userID` and a `traits`.  `traits` is expected to be JSON-compatible data, so anything that conforms to `Codable` is accepted here. You can use a `Dictionary<String, Any>` or your own Codable-conformant struct.
+On the `Judo.sharedInstance` singleton, there is an `identify()` method you can call with an optional `userID` and a `traits`.
+
+`userID` is a unique identifier for your user, constant across time. Don't use a user's email address here; that could potentially change if the user updates their email address in your app, for example.
+
+`traits` is expected to be JSON-compatible data, so anything that conforms to `Codable` is accepted here. You can use a `Dictionary<String, Any>` or your own Codable-conformant struct.
 
 The `traits` dictionary is exposed as the `user.` data in the Experiences themselves.
 
@@ -18,7 +22,7 @@ struct UserTraits: Codable {
 }
 
 Judo.sharedInstance.identify(
-    userID: "john@example.com",
+    userID: "1234567",
     traits: UserTraits(
         name: "John Doe",
         pointsBalance: 50_000,
