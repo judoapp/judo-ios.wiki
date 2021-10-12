@@ -22,9 +22,11 @@ struct UserTraits: Codable {
 }
 
 Judo.sharedInstance.identify(
+    // NB: don't use an email address here!
     userID: "1234567",
     traits: UserTraits(
         name: "John Doe",
+        email: "john@example.com",
         pointsBalance: 50_000,
         premiumTier: true,
         tags: ["foo", "bar", "baz"]
