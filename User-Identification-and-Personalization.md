@@ -34,7 +34,7 @@ Judo.sharedInstance.identify(
 )
 ```
 
-This information is persisted across app restarts, but naturally we recommend calling it every time your user data changes (such as logging in, logging out, etc.)
+This information is persisted across app restarts, but naturally we recommend calling it every time your user data changes (such as logging in, logging out, profile updates, etc.).
 
 
 ## Usage within an Experience
