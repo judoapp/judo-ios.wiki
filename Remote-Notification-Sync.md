@@ -20,7 +20,7 @@ func application(_ application: UIApplication, didRegisterForRemoteNotifications
 }
 ```
 
-Receive incoming silent notifications:
+Receive incoming silent pushes:
 
 ```swift
 func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
