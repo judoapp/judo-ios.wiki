@@ -1,3 +1,1 @@
-Welcome to the Judo iOS SDK documentation!
-
-Please see [Judo Developer Portal - iOS SDK](https://www.judo.app/developer/ios/installation-and-initialization).
+For the iOS SDK documentation, please see [Judo Developer Portal - iOS SDK](https://www.judo.app/developer/ios/installation-and-initialization).
